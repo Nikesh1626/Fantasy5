@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "392784323363",
+    "project_id": "fantasyapp-6dd5c",
+    "storage_bucket": "fantasyapp-6dd5c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:392784323363:android:cd3737a07d363c586de296",
+        "android_client_info": {
+          "package_name": "com.example.fantasy5app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAsboQCZXraIKeDvJr9_1a9bFZVWo8GGQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

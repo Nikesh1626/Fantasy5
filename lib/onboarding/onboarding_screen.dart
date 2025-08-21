@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'onboarding_slide.dart'; // Import the OnboardingSlide data class
+import 'onboarding_slide.dart';
+import '../auth/signup_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -200,7 +201,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           onPressed: () {
-            // TODO: Implement Sign up navigation
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (context) => const SignUpScreen()),
+            );
+            //
           },
           child: const Row(
             mainAxisAlignment: MainAxisAlignment.center,
