@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'otp_screen.dart'; // Make sure you have this import
+import 'otp_screen.dart';
 
-//-///////////////////////////////////////////////////////////////////////////
-// Sign Up Screen Code (Hardcoded Version)
-//-///////////////////////////////////////////////////////////////////////////
+
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -16,13 +14,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _isCertified = false;
   final TextEditingController _mobileController = TextEditingController();
 
-  // Button is now enabled only based on the age certification checkbox
   bool get _isButtonEnabled => _isCertified;
 
   @override
   void initState() {
     super.initState();
-    // Pre-fill the text field with our hardcoded test number
     _mobileController.text = '1234567890';
   }
 
@@ -32,7 +28,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     super.dispose();
   }
 
-  // This function now just navigates directly to the OTP screen
   void _handleContinue() {
     Navigator.of(context).push(
       MaterialPageRoute(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../mainscreen/home_screen.dart';
 import 'dart:async';
+
 
 class OTPScreen extends StatefulWidget {
   final String verificationId;
@@ -17,12 +19,12 @@ class OTPScreen extends StatefulWidget {
 
 class _OTPScreenState extends State<OTPScreen> {
   final TextEditingController _otpController = TextEditingController();
-  final String _testOtp = '123456'; // Your hardcoded OTP
+  final String _testOtp = '123456';
 
   @override
   void initState() {
     super.initState();
-    // This runs the simulation logic right after the screen is built.
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _simulateLogin();
     });
@@ -40,13 +42,15 @@ class _OTPScreenState extends State<OTPScreen> {
     // 3. Wait for 2 seconds, then navigate away.
     Future.delayed(const Duration(seconds: 2), () {
       if (mounted) {
-        // Pop twice to exit the entire auth flow (OTP and Signup screens).
-        Navigator.of(context).pop();
-        Navigator.of(context).pop();
+        // This is the line you need to change.
+        // It replaces the entire navigation stack with the HomeScreen.
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => const HomeScreen()),
+              (Route<dynamic> route) => false,
+        );
       }
     });
   }
-
   @override
   void dispose() {
     _otpController.dispose();
@@ -118,7 +122,7 @@ class _OTPScreenState extends State<OTPScreen> {
                     ),
                   ),
                   const Spacer(),
-                  // Show a loading indicator while the "login" happens
+                  // Shows a loading indicator while the "login" happens
                   const CircularProgressIndicator(),
                   const Spacer(),
                 ],

@@ -48,11 +48,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               // Top Logo
               const SizedBox(height: 50),
               Image.asset(
-                'assets/images/logo.png', // Path to your logo
-                height: 150, // Adjust height as needed
-                // You can also set width, fit, etc.
-                // width: 150,
-                // fit: BoxFit.contain,
+                'assets/images/logo.png',
+                height: 150,
               ),
               const Spacer(),
 
@@ -75,7 +72,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Container(
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
-        color: const Color(0xFF0A192F), // A dark navy blue color
+        color: const Color(0xFF0A192F),
         borderRadius: BorderRadius.circular(20.0),
       ),
       child: Column(
@@ -250,7 +247,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
           onPressed: () {
-            // TODO: Implement action for "You start with 100 points" button
+
           },
           child: const Text(
             'You start with 100 points',
