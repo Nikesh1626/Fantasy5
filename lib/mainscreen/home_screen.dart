@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'team/team_selection_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -10,7 +11,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
-  // A list of titles for the AppBar that corresponds to each bottom nav item.
   static const List<String> _appBarTitles = <String>[
     'My Team',
     'Predict',
@@ -19,9 +19,9 @@ class _HomeScreenState extends State<HomeScreen> {
     'Profile',
   ];
 
-  // A list of placeholder widgets for the body of each screen.
+  // The list of screens to show for each tab
   static final List<Widget> _widgetOptions = <Widget>[
-    const Center(child: Text('Team Screen', style: TextStyle(fontSize: 24, color: Colors.white))),
+    const TeamSelectionScreen(), // Correctly displays your team selection screen
     const Center(child: Text('Predict Screen', style: TextStyle(fontSize: 24, color: Colors.white))),
     const Center(child: Text('Leaderboard Screen', style: TextStyle(fontSize: 24, color: Colors.white))),
     const Center(child: Text('Shop Screen', style: TextStyle(fontSize: 24, color: Colors.white))),
@@ -39,13 +39,12 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0A192F), // Dark navy blue from your theme
+        backgroundColor: const Color(0xFF0A192F),
         elevation: 0,
         title: Text(
           _appBarTitles[_selectedIndex],
           style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
-        // You can add other AppBar icons here if needed, like notifications or settings.
         actions: [
           IconButton(
             icon: const Icon(Icons.notifications_none, color: Colors.white),
@@ -53,7 +52,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: _widgetOptions.elementAt(_selectedIndex),
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _widgetOptions,
+      ),
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
@@ -84,10 +86,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
-        // Styling to match your theme
         backgroundColor: const Color(0xFF0A192F),
-        type: BottomNavigationBarType.fixed, // Ensures all labels are visible
-        selectedItemColor: Theme.of(context).colorScheme.primary, // The accent blue
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Theme.of(context).colorScheme.primary,
         unselectedItemColor: Colors.white.withOpacity(0.6),
         showUnselectedLabels: true,
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart'; // Add this import
 import 'package:firebase_core/firebase_core.dart'; // 1. Add this import
 import 'firebase_options.dart'; // 2. Add this import for the generated file
 import 'onboarding/onboarding_screen.dart';
@@ -6,6 +7,7 @@ import 'onboarding/onboarding_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
